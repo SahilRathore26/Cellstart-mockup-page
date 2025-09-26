@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChronoNAD+</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@600;700&family=Poppins:wght@600;700&family=Source+Sans+Pro:wght@400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Source Sans Pro', sans-serif;
+      color: #0057a6;
+      background: linear-gradient(135deg, #e0f7ff, #dbeafe);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .header-nav {
+      max-width: 1280px;
+      margin: auto;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-link {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      text-decoration: none;
+      color: #0057a6;
+      margin-left: 2rem;
+    }
+
+    .header-nav-links {
+      display: none;
+    }
+
+    .mobile-cta-button {
+      display: block;
+      background: linear-gradient(to right, #2dd4bf, #0e7490);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      padding: 0.5rem 1.5rem;
+      border-radius: 9999px;
+      text-decoration: none;
+    }
+
+    .section {
+      padding: 4rem 1rem;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease-out;
+      text-align: center;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+      padding-top: 6rem;
+      padding-bottom: 2rem;
+      background: linear-gradient(135deg, #e0f7ff, #f0fbff);
+      text-align: center; /* mobile ke liye center text */
+    }
+
+    .hero-text {
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Cabin', sans-serif;
+      font-weight: 800;
+      font-size: 2.25rem;
+      color: #002f5c;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      font-size: 1.125rem;
+      max-width: 32rem;
+      margin: auto auto 2rem;
+    }
+
+    .hero-cta-button {
+      display: inline-block;
+      background: linear-gradient(to right, #2dd4bf, #0e7490);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      padding: 1rem 2.5rem;
+      border-radius: 9999px;
+      text-decoration: none;
+    }
+
+    .hero-image img {
+      border-radius: 1.5rem;
+      max-width: 350px; /* fix size for desktop */
+      width: 100%;
+      height: auto;
+    }
+
+    .separator {
+      background-color: #93c5fd;
+      height: 4px;
+      width: 66%;
+      margin: 2rem auto;
+      border-radius: 9999px;
+    }
+
+    .mission-section {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(4px);
+      border-radius: 1.5rem;
+      margin: 2rem;
+      padding: 3rem;
+    }
+
+    .mission-section h2,
+    .science-section h2,
+    .journey-section h2 {
+      font-family: 'Cabin', sans-serif;
+      font-weight: 700;
+      font-size: 2.25rem;
+      color: #002f5c;
+      margin-bottom: 1rem;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      max-width: 1280px;
+      margin: auto;
+    }
+
+    .benefit-card {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .benefit-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #0057a6;
+      margin-bottom: 0.5rem;
+    }
+
+    .infographic-container {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      margin: 3rem auto;
+      max-width: 64rem;
+      text-align: center;
+    }
+
+    .journey-section {
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(to bottom right, #f0f9ff, #e0f2fe);
+    }
+
+    .journey-cta-button {
+      display: inline-block;
+      background: linear-gradient(to right, #2dd4bf, #0e7490);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      padding: 1rem 3rem;
+      border-radius: 9999px;
+      text-decoration: none;
+    }
+
+    .footer {
+      background-color: #002f5c;
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero-section { flex-direction: row; text-align: center; justify-content: center; gap: 4rem; align-items: center;}
+      .header-nav-links { display: block; }
+      .mobile-cta-button { display: none; }
+      .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .benefit-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <nav class="header-nav">
+      <img src="images/Slide 4 Logo 1.png" alt="ChronoNAD+ Logo" style="height:40px;">
+      <div class="header-nav-links">
+        <a href="#mission" class="header-link">Our Mission</a>
+        <a href="#science" class="header-link">The Science</a>
+        <a href="#journey" class="header-link">Join the Journey</a>
+      </div>
+      <a href="#journey" class="mobile-cta-button">Join</a>
+    </nav>
+  </header>
+
+  <section id="hero" class="section hero-section">
+    <div class="hero-text">
+      <h1>Revitalize Your Cells,<br>Reclaim Your Vitality.</h1>
+      <p>ChronoNAD+ is your key to a more vibrant life. Restore cellular energy and support healthy aging from within.</p>
+      <a href="#journey" class="hero-cta-button">Start Your Transformation</a>
+    </div>
+    <div class="hero-image">
+      <img src="images/Slide 4 Product.png" alt="ChronoNAD+ Product">
+    </div>
+  </section>
+
+  <div class="separator"></div>
+
+  <section id="mission" class="section mission-section">
+    <h2>Our Mission</h2>
+    <p>At CellStart, we believe in the power of cellular health to transform lives. Our mission is to provide clinically-backed solutions that address the root cause of aging and empower you to live with more energy, clarity, and vitality every single day.</p>
+  </section>
+
+  <div class="separator"></div>
+
+  <section id="science" class="section science-section">
+    <h2>The Science Behind ChronoNAD+</h2>
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <h3>Cellular Energy</h3>
+        <p>Our formula boosts NAD+ levels up to <strong>1.7x higher</strong> than NAD+ alone, supercharging your cells for a noticeable lift.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Healthy Aging</h3>
+        <p>By restoring NAD+ levels, ChronoNAD+ supports your body's natural processes for long-term vitality and longevity.</p>
+      </div>
+      <div class="benefit-card">
+        <h3>Clinically Backed</h3>
+        <p>Backed by solid research and formulated to deliver real, measurable results you can feel.</p>
+      </div>
+    </div>
+
+    <div class="infographic-container">
+      <h3>The NAD+ Decline</h3>
+      <p>NAD+ levels naturally decline with age. ChronoNAD+ is designed to replenish this essential cellular fuel.</p>
+      <img src="images/Slide 8 Infographic 1.gif" alt="NAD+ Decline Infographic" style="max-width:100%; border-radius:1rem;">
+    </div>
+  </section>
+
+  <div class="separator"></div>
+
+  <section id="journey" class="section journey-section">
+    <h2>Ready to Begin Your Journey?</h2>
+    <p>Take the first step towards a more energetic and youthful you. Discover the power of ChronoNAD+ today.</p>
+    <a href="#" class="journey-cta-button">Shop Now & Unlock Your Potential</a>
+  </section>
+
+  <footer class="footer">
+    <p>@ CellStart</p>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
